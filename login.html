@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBAL HOSPITALS - Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6B21A8 0%, #3B82F6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px;
+            min-height: calc(100vh - 80px);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Left Side - Welcome Section */
+        .welcome-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rocket-icon {
+            font-size: 120px;
+            color: white;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .welcome-text {
+            font-size: 36px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Right Side - Auth Card */
+        .auth-container {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            padding-left: 50px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        /* Role Tabs */
+        .role-tabs {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .role-tab {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            color: #6B7280;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #E5E7EB;
+        }
+
+        .role-tab.active {
+            background: #7C3AED;
+            color: white;
+            border-color: #7C3AED;
+        }
+
+        .role-tab:hover:not(.active) {
+            border-color: #7C3AED;
+            color: #7C3AED;
+        }
+
+        .auth-header {
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h2 {
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #7C3AED;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .toggle-password:hover {
+            color: #7C3AED;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .gender-group {
+            margin: 20px 0;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .radio-label input[type="radio"] {
+            width: auto;
+            margin-right: 6px;
+            cursor: pointer;
+            accent-color: #7C3AED;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: #7C3AED;
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #6D28D9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .form-switch {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 15px;
+        }
+
+        .form-switch a {
+            color: #7C3AED;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+                padding: 30px;
+            }
+
+            .welcome-section {
+                margin-bottom: 40px;
+            }
+
+            .auth-container {
+                padding-left: 0;
+                justify-content: center;
+            }
+
+            .rocket-icon {
+                font-size: 80px;
+            }
+
+            .welcome-text {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-menu {
+                gap: 15px;
+            }
+
+            .auth-card {
+                padding: 30px 25px;
+            }
+
+            .role-tabs {
+                position: static;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-hospital"></i>
+            <span>Care_4_U</span>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT US</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Side - Welcome Section -->
+        <div class="welcome-section">
+            <div class="rocket-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="welcome-text">Welcome</div>
+        </div>
+
+        <!-- Right Side - Auth Card -->
+        <div class="auth-container">
+            <div class="auth-card">
+                <!-- Role Tabs -->
+                <div class="role-tabs">
+                    <button class="role-tab active" data-role="patient">Patient</button>
+                    <button class="role-tab" data-role="doctor">Doctor</button>
+                    <button class="role-tab" data-role="admin">Admin</button>
+                </div>
+
+                <!-- Patient Login Form -->
+                <div id="patient-login-form" class="form-container">
+                    <div class="auth-header">
+                        <h2>Patient Login</h2>
+                    </div>
+                    <form id="patient-login">
+                        <div class="form-group">
+                            <input type="email" id="patient-login-email" placeholder="Email Address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="password-wrapper">
+                                <input type="password" id="patient-login-password" placeholder="Password" required>
+                                <i class="fas fa-eye toggle-password" data-target="patient-login-password"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-switch">
+                            Don't have an account? <a href="#" class="register-link" data-role="patient">Register</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+
+                <!-- Patient Registration Form -->
+                <div id="patient-form" class="form-container active">
+                    <div class="auth-header">
+                        <h2>Register as Patient</h2>
+                    </div>
+                    <form id="patient-register-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="patient-first" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="patient-last" placeholder="Last Name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="email" id="patient-email" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="patient-phone" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="password-wrapper">
+                                    <input type="password" id="patient-password" placeholder="Password" required>
+                                    <i class="fas fa-eye toggle-password" data-target="patient-password"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="password-wrapper">
+                                    <input type="password" id="patient-confirm" placeholder="Confirm Password" required>
+                                    <i class="fas fa-eye toggle-password" data-target="patient-confirm"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gender-group">
+                            <div class="gender-options">
+                                <label class="radio-label">
+                                    <input type="radio" name="patient-gender" value="male" required>
+                                    Male
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="patient-gender" value="female" required>
+                                    Female
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-switch">
+                            Already have an account? <a href="#" class="login-link" data-role="patient">Login</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                </div>
+
+                <!-- Doctor Login Form -->
+                <div id="doctor-login-form" class="form-container">
+                    <div class="auth-header">
+                        <h2>Doctor Login</h2>
+                    </div>
+                    <form id="doctor-login">
+                        <div class="form-group">
+                            <input type="email" id="doctor-login-email" placeholder="Email Address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="password-wrapper">
+                                <input type="password" id="doctor-login-password" placeholder="Password" required>
+                                <i class="fas fa-eye toggle-password" data-target="doctor-login-password"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-switch">
+                            Don't have an account? <a href="#" class="register-link" data-role="doctor">Register</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+
+                <!-- Doctor Registration Form -->
+                <div id="doctor-form" class="form-container">
+                    <div class="auth-header">
+                        <h2>Register as Doctor</h2>
+                    </div>
+                    <form id="doctor-register-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="doctor-first" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="doctor-last" placeholder="Last Name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="email" id="doctor-email" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="doctor-phone" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="doctor-specialization" placeholder="Specialization" required>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="doctor-license" placeholder="Medical License Number" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="password-wrapper">
+                                    <input type="password" id="doctor-password" placeholder="Password" required>
+                                    <i class="fas fa-eye toggle-password" data-target="doctor-password"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="password-wrapper">
+                                    <input type="password" id="doctor-confirm" placeholder="Confirm Password" required>
+                                    <i class="fas fa-eye toggle-password" data-target="doctor-confirm"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gender-group">
+                            <div class="gender-options">
+                                <label class="radio-label">
+                                    <input type="radio" name="doctor-gender" value="male" required>
+                                    Male
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="doctor-gender" value="female" required>
+                                    Female
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-switch">
+                            Already have an account? <a href="#" class="login-link" data-role="doctor">Login</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                </div>
+
+                <!-- Admin Login Form -->
+                <div id="admin-login-form" class="form-container">
+                    <div class="auth-header">
+                        <h2>Admin Login</h2>
+                    </div>
+                    <form id="admin-login">
+                        <div class="form-group">
+                            <input type="email" id="admin-login-email" placeholder="Email Address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="password-wrapper">
+                                <input type="password" id="admin-login-password" placeholder="Password" required>
+                                <i class="fas fa-eye toggle-password" data-target="admin-login-password"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-switch">
+                            Don't have an account? <a href="#" class="register-link" data-role="admin">Register</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+
+                <!-- Admin Registration Form -->
+                <div id="admin-form" class="form-container">
+                    <div class="auth-header">
+                        <h2>Register as Admin</h2>
+                    </div>
+                    <form id="admin-register-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="admin-first" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="admin-last" placeholder="Last Name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="email" id="admin-email" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="admin-phone" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="admin-code" placeholder="Admin Access Code" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="password-wrapper">
+                                    <input type="password" id="admin-password" placeholder="Password" required>
+                                    <i class="fas fa-eye toggle-password" data-target="admin-password"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="password-wrapper">
+                                    <input type="password" id="admin-confirm" placeholder="Confirm Password" required>
+                                    <i class="fas fa-eye toggle-password" data-target="admin-confirm"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gender-group">
+                            <div class="gender-options">
+                                <label class="radio-label">
+                                    <input type="radio" name="admin-gender" value="male" required>
+                                    Male
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="admin-gender" value="female" required>
+                                    Female
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-switch">
+                            Already have an account? <a href="#" class="login-link" data-role="admin">Login</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Role tab switching
+        document.querySelectorAll('.role-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const role = this.dataset.role;
+                
+                // Update active tab
+                document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding registration form by default
+                document.querySelectorAll('.form-container').forEach(f => f.classList.remove('active'));
+                document.getElementById(`${role}-form`).classList.add('active');
+            });
+        });
+
+        // Switch to login form
+        document.querySelectorAll('.login-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const role = this.dataset.role;
+                
+                // Hide all forms and show the login form for this role
+                document.querySelectorAll('.form-container').forEach(f => f.classList.remove('active'));
+                document.getElementById(`${role}-login-form`).classList.add('active');
+            });
+        });
+
+        // Switch to register form
+        document.querySelectorAll('.register-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const role = this.dataset.role;
+                
+                // Hide all forms and show the registration form for this role
+                document.querySelectorAll('.form-container').forEach(f => f.classList.remove('active'));
+                document.getElementById(`${role}-form`).classList.add('active');
+            });
+        });
+
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const target = document.getElementById(this.dataset.target);
+                const type = target.type === 'password' ? 'text' : 'password';
+                target.type = type;
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+
+        // Patient Registration
+        document.getElementById('patient-register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('patient-first').value.trim();
+            const lastName = document.getElementById('patient-last').value.trim();
+            const email = document.getElementById('patient-email').value.trim();
+            const phone = document.getElementById('patient-phone').value.trim();
+            const password = document.getElementById('patient-password').value;
+            const confirm = document.getElementById('patient-confirm').value;
+            const gender = document.querySelector('input[name="patient-gender"]:checked')?.value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            if (!gender) {
+                alert('Please select gender');
+                return;
+            }
+            
+            // Save user
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.some(u => u.email === email)) {
+                alert('This email is already registered');
+                return;
+            }
+            
+            users.push({
+                firstName, lastName, email, phone, password, gender,
+                role: 'patient'
+            });
+            
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Registration successful! Redirecting to login...');
+            
+            // In a real app, redirect to login page
+            // window.location.href = 'login.html';
+        });
+
+        // Doctor Registration
+        document.getElementById('doctor-register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('doctor-first').value.trim();
+            const lastName = document.getElementById('doctor-last').value.trim();
+            const email = document.getElementById('doctor-email').value.trim();
+            const phone = document.getElementById('doctor-phone').value.trim();
+            const specialization = document.getElementById('doctor-specialization').value.trim();
+            const license = document.getElementById('doctor-license').value.trim();
+            const password = document.getElementById('doctor-password').value;
+            const confirm = document.getElementById('doctor-confirm').value;
+            const gender = document.querySelector('input[name="doctor-gender"]:checked')?.value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            if (!gender) {
+                alert('Please select gender');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.some(u => u.email === email)) {
+                alert('This email is already registered');
+                return;
+            }
+            
+            users.push({
+                firstName, lastName, email, phone, password, gender,
+                specialization, license, role: 'doctor'
+            });
+            
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Registration successful! Redirecting to login...');
+        });
+
+        // Admin Registration
+        document.getElementById('admin-register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('admin-first').value.trim();
+            const lastName = document.getElementById('admin-last').value.trim();
+            const email = document.getElementById('admin-email').value.trim();
+            const phone = document.getElementById('admin-phone').value.trim();
+            const adminCode = document.getElementById('admin-code').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const confirm = document.getElementById('admin-confirm').value;
+            const gender = document.querySelector('input[name="admin-gender"]:checked')?.value;
+            
+            if (adminCode !== 'HARISH') {
+                alert('Invalid admin access code');
+                return;
+            }
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            if (!gender) {
+                alert('Please select gender');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.some(u => u.email === email)) {
+                alert('This email is already registered');
+                return;
+            }
+            
+            users.push({
+                firstName, lastName, email, phone, password, gender,
+                role: 'admin'
+            });
+            
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Registration successful! Redirecting to login...');
+        });
+
+        // Patient Login
+        document.getElementById('patient-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('patient-login-email').value.trim();
+            const password = document.getElementById('patient-login-password').value.trim();
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password && u.role === 'patient');
+            
+            if (!user) {
+                alert('Invalid credentials or not registered as a patient.');
+                return;
+            }
+            
+            localStorage.setItem('loggedInUser', JSON.stringify(user));
+            alert('Login successful!');
+            window.location.href = 'home.html';
+        });
+
+        // Doctor Login
+        document.getElementById('doctor-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('doctor-login-email').value.trim();
+            const password = document.getElementById('doctor-login-password').value.trim();
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password && u.role === 'doctor');
+            
+            if (!user) {
+                alert('Invalid credentials or not registered as a doctor.');
+                return;
+            }
+            
+            localStorage.setItem('loggedInUser', JSON.stringify(user));
+            alert('Login successful!');
+            window.location.href = 'doctordashboard.html';
+        });
+
+        // Admin Login
+        document.getElementById('admin-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('admin-login-email').value.trim();
+            const password = document.getElementById('admin-login-password').value.trim();
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password && u.role === 'admin');
+            
+            if (!user) {
+                alert('Invalid credentials or not registered as an admin.');
+                return;
+            }
+            
+            localStorage.setItem('loggedInUser', JSON.stringify(user));
+            alert('Login successful!');
+            window.location.href = 'admin.html';
+        });
+    </script>
+</body>
+</html>

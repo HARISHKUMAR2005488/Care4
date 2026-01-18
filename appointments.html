@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care_4_U - Appointments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <div class="logo">
+                <i class="fas fa-hospital"></i>
+                Care_4_U
+            </div>
+
+            <div class="top-actions">
+                <div class="notification-bell nav-bell" aria-label="Notifications" role="button" tabindex="0">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">2</span>
+                </div>
+                <div class="user-profile" id="profile-button" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h3>Harish</h3>
+                    <p class="patient-id">PAT-12345</p>
+                </div>
+            </div>
+            <div class="profile-menu" id="profile-menu" role="menu" aria-label="Profile options">
+                <!-- Profile Section -->
+                <div class="profile-menu-section">
+                    <div class="profile-menu-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-menu-info">
+                        <h4>Harish</h4>
+                        <p>PAT-12345</p>
+                    </div>
+                </div>
+                
+                <div class="profile-menu-divider"></div>
+                
+                <!-- Main Actions -->
+                <a href="profile.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-calendar-check"></i> Profile
+                </a>
+                
+                <a href="appointments.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-calendar-check"></i> Appointments
+                </a>
+                <a href="doctors.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-user-md"></i> Doctors
+                </a>
+                
+                <div class="profile-menu-divider"></div>
+                
+                <!-- Documents -->
+                <a href="prescription.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-prescription"></i> Prescriptions
+                </a>
+                <a href="medicalrecords.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-file-medical"></i> Medical Records
+                </a>
+                
+                <div class="profile-menu-divider"></div>
+                
+                <!-- Settings & Logout -->
+                <a href="settings.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="login.html" class="profile-menu-item logout-item" onclick="logout(event)" role="menuitem">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <p class="eyebrow">Your health timeline</p>
+                    <h1>Appointments</h1>
+                    <p class="subtitle">Manage upcoming, past, and cancelled visits in one view.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openNewAppointmentModal()"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+                </div>
+            </div>
+
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="upcoming" aria-selected="true">Upcoming (3)</button>
+                <button class="tab" data-tab="past" aria-selected="false">Past (12)</button>
+                <button class="tab" data-tab="cancelled" aria-selected="false">Cancelled (2)</button>
+            </div>
+
+            <section class="appointments-section">
+                <div class="appointments-list" id="upcoming-tab">
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <h3 class="appointment-title">Cardiology Consultation</h3>
+                            <span class="status confirmed">Confirmed</span>
+                        </div>
+                        <div class="appointment-details">
+                            <div class="detail-item"><i class="fas fa-user-md"></i><span><strong>Doctor:</strong> Dr. Sarah Johnson</span></div>
+                            <div class="detail-item"><i class="fas fa-calendar"></i><span><strong>Date:</strong> Mar 15, 2023</span></div>
+                            <div class="detail-item"><i class="fas fa-clock"></i><span><strong>Time:</strong> 10:30 AM - 11:15 AM</span></div>
+                            <div class="detail-item"><i class="fas fa-map-marker-alt"></i><span><strong>Location:</strong> Cardiology Wing, Room 302</span></div>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn btn-outline" onclick="rescheduleAppointment(this)"><i class="fas fa-edit"></i> Reschedule</button>
+                            <button class="btn btn-outline"><i class="fas fa-video"></i> Join Virtual</button>
+                            <button class="btn btn-danger" onclick="cancelAppointment(this)"><i class="fas fa-times"></i> Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <h3 class="appointment-title">Annual Health Checkup</h3>
+                            <span class="status confirmed">Confirmed</span>
+                        </div>
+                        <div class="appointment-details">
+                            <div class="detail-item"><i class="fas fa-user-md"></i><span><strong>Doctor:</strong> Dr. Jennifer Lee</span></div>
+                            <div class="detail-item"><i class="fas fa-calendar"></i><span><strong>Date:</strong> Mar 22, 2023</span></div>
+                            <div class="detail-item"><i class="fas fa-clock"></i><span><strong>Time:</strong> 2:00 PM - 3:30 PM</span></div>
+                            <div class="detail-item"><i class="fas fa-map-marker-alt"></i><span><strong>Location:</strong> General Medicine, Room 105</span></div>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn btn-outline" onclick="rescheduleAppointment(this)"><i class="fas fa-edit"></i> Reschedule</button>
+                            <button class="btn btn-primary"><i class="fas fa-directions"></i> Get Directions</button>
+                        </div>
+                    </div>
+
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <h3 class="appointment-title">Dermatology Follow-up</h3>
+                            <span class="status pending">Pending Confirmation</span>
+                        </div>
+                        <div class="appointment-details">
+                            <div class="detail-item"><i class="fas fa-user-md"></i><span><strong>Doctor:</strong> Dr. Emily Davis</span></div>
+                            <div class="detail-item"><i class="fas fa-calendar"></i><span><strong>Date:</strong> Apr 5, 2023</span></div>
+                            <div class="detail-item"><i class="fas fa-clock"></i><span><strong>Time:</strong> 11:00 AM - 11:45 AM</span></div>
+                            <div class="detail-item"><i class="fas fa-map-marker-alt"></i><span><strong>Location:</strong> Dermatology Center</span></div>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn btn-primary"><i class="fas fa-check"></i> Confirm</button>
+                            <button class="btn btn-outline"><i class="fas fa-edit"></i> Reschedule</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="appointments-list hidden" id="past-tab">
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>No Past Appointments</h3>
+                        <p>Your past appointments will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="appointments-list hidden" id="cancelled-tab">
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No Cancelled Appointments</h3>
+                        <p>Your cancelled appointments will appear here.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <button class="new-appointment-btn" onclick="openNewAppointmentModal()" aria-label="Book new appointment">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <div class="modal" id="appointmentModal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-title"><i class="fas fa-calendar-plus"></i> Book New Appointment</div>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label for="appointmentType">Appointment Type</label>
+                    <select id="appointmentType" required>
+                        <option value="">Select type</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="checkup">Routine Checkup</option>
+                        <option value="followup">Follow-up</option>
+                        <option value="emergency">Emergency</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="doctorSelect">Select Doctor</label>
+                    <select id="doctorSelect" required>
+                        <option value="">Choose a doctor</option>
+                        <option value="doc-001">Dr. Sarah Johnson - Cardiology</option>
+                        <option value="doc-003">Dr. Emily Davis - Dermatology</option>
+                        <option value="doc-005">Dr. Jennifer Lee - General Medicine</option>
+                        <option value="doc-007">Dr. Michael Rodriguez - Neurology</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime">Preferred Time</label>
+                    <select id="appointmentTime" required>
+                        <option value="">Select time slot</option>
+                        <option value="9:00">9:00 AM</option>
+                        <option value="10:30">10:30 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:30">3:30 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentReason">Reason for Visit</label>
+                    <textarea id="appointmentReason" rows="3" placeholder="Describe your symptoms or reason for appointment..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Book Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span class="toast-message">Action completed</span>
+    </div>
+
+    <script>
+        // Tabs
+        const tabs = document.querySelectorAll('.tab');
+        const tabPanels = document.querySelectorAll('.appointments-list');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                tabPanels.forEach(panel => panel.classList.add('hidden'));
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                const target = document.getElementById(`${tab.dataset.tab}-tab`);
+                if (target) target.classList.remove('hidden');
+            });
+        });
+
+        // Modal helpers
+        function openNewAppointmentModal() {
+            const modal = document.getElementById('appointmentModal');
+            const dateInput = document.getElementById('appointmentDate');
+            modal.style.display = 'flex';
+            const today = new Date().toISOString().split('T')[0];
+            if (dateInput) {
+                dateInput.min = today;
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                dateInput.value = tomorrow.toISOString().split('T')[0];
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('appointmentModal');
+            modal.style.display = 'none';
+            document.getElementById('appointmentForm').reset();
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                closeModal();
+            }
+        });
+
+        function rescheduleAppointment(button) {
+            openNewAppointmentModal();
+            const appointmentCard = button.closest('.appointment-card');
+            if (!appointmentCard) return;
+            const doctorName = appointmentCard.querySelector('.detail-item:nth-child(1) span')?.textContent || '';
+            console.log('Reschedule', doctorName.trim());
+        }
+
+        function cancelAppointment(button) {
+            if (confirm('Are you sure you want to cancel this appointment?')) {
+                const appointmentCard = button.closest('.appointment-card');
+                if (!appointmentCard) return;
+                const statusEl = appointmentCard.querySelector('.status');
+                statusEl.textContent = 'Cancelled';
+                statusEl.className = 'status cancelled';
+                showNotification('Appointment cancelled successfully');
+            }
+        }
+
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const doctorSelect = document.getElementById('doctorSelect');
+            const doctor = doctorSelect.options[doctorSelect.selectedIndex].text;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+            showNotification(`Appointment booked with ${doctor} on ${new Date(date).toLocaleDateString()} at ${time}`);
+            closeModal();
+        });
+
+        // Toast
+        function showNotification(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.querySelector('.toast-message');
+            msg.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // Profile menu
+        const profileButton = document.getElementById('profile-button');
+        const profileMenu = document.getElementById('profile-menu');
+        if (profileButton && profileMenu) {
+            const toggleMenu = (show) => {
+                profileMenu.classList.toggle('show', show);
+                profileButton.setAttribute('aria-expanded', show);
+            };
+
+            profileButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleMenu(!profileMenu.classList.contains('show'));
+            });
+
+            profileButton.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleMenu(!profileMenu.classList.contains('show'));
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!profileMenu.contains(e.target) && !profileButton.contains(e.target)) {
+                    toggleMenu(false);
+                }
+            });
+        }
+
+        // Notification bell
+        const notificationBell = document.querySelector('.notification-bell');
+        if (notificationBell) {
+            const handleBell = () => showNotification('You have 2 new notifications');
+            notificationBell.addEventListener('click', handleBell);
+            notificationBell.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleBell();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

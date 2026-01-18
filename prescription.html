@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care_4_U - Prescriptions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .prescriptions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .prescription-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+        .prescription-card:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.22);
+            transform: translateY(-2px);
+        }
+        .prescription-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .prescription-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .prescription-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .prescription-status.active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .prescription-status.expired {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .prescription-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .prescription-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .prescription-detail i {
+            color: #06b6d4;
+            width: 18px;
+        }
+        .prescription-medications {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+        .prescription-medications h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+        .medication-item {
+            padding: 6px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        .medication-item:last-child {
+            border-bottom: none;
+        }
+        .prescription-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page" style="min-height: 100vh; display: flex; flex-direction: column;">
+        <header class="sidebar" style="height: auto; min-height: 70px;">
+            <div class="logo-container">
+                <h1 class="logo"><i class="fas fa-hospital"></i> Care_4_U</h1>
+                <p class="logo-subtitle">Hospitals</p>
+            </div>
+               
+            <div class="sidebar-actions">
+                <div class="notification-bell nav-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">2</span>
+                </div>
+                <div class="user-profile" id="profile-button" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                    <div class="avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-info">
+                        <h3>Harish</h3>
+                        <p class="patient-id">PAT-12345</p>
+                    </div>
+                </div>
+                <div class="profile-menu" id="profile-menu" role="menu" aria-label="Profile options">
+                    <!-- Profile Section -->
+                    <div class="profile-menu-section">
+                        <div class="profile-menu-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-menu-info">
+                            <h4>Harish</h4>
+                            <p>PAT-12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-menu-divider"></div>
+                    
+                    <!-- Main Actions -->
+                    <a href="profile.html" class="profile-menu-item" role="menuitem">
+                        <i class="fas fa-calendar-check"></i> Profile
+                    </a>
+                    
+                    <a href="appointments.html" class="profile-menu-item" role="menuitem">
+                        <i class="fas fa-calendar-check"></i> Appointments
+                    </a>
+                    <a href="doctors.html" class="profile-menu-item" role="menuitem">
+                        <i class="fas fa-user-md"></i> Doctors
+                    </a>
+                    
+                    <div class="profile-menu-divider"></div>
+                    
+                    <!-- Documents -->
+                    <a href="prescription.html" class="profile-menu-item" role="menuitem">
+                        <i class="fas fa-prescription"></i> Prescriptions
+                    </a>
+                    <a href="medicalrecords.html" class="profile-menu-item" role="menuitem">
+                        <i class="fas fa-file-medical"></i> Medical Records
+                    </a>
+                    
+                    <div class="profile-menu-divider"></div>
+                    
+                    <!-- Settings & Logout -->
+                    <a href="settings.html" class="profile-menu-item" role="menuitem">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="login.html" class="profile-menu-item logout-item" onclick="logout(event)" role="menuitem">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content" style="flex: 1; padding: 25px 30px; overflow-y: auto;">
+            <header class="top-header" style="background: rgba(255,255,255,0.95); border-radius: 16px; padding: 22px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); margin-bottom: 20px;">
+                <div class="header-left">
+                    <h2 style="color: #000; font-size: 26px; margin-bottom: 6px;">My Prescriptions</h2>
+                    <p class="subtitle">View and manage your medication prescriptions</p>
+                </div>
+            </header>
+
+            <section class="appointments-section">
+                <div class="section-header">
+                    <h2 style="color: #000;"><i class="fas fa-prescription"></i> Active Prescriptions</h2>
+                </div>
+
+                <div class="prescriptions-grid">
+                    <div class="prescription-card">
+                        <div class="prescription-header">
+                            <h3 class="prescription-title">General Medication</h3>
+                            <span class="prescription-status active">Active</span>
+                        </div>
+                        <div class="prescription-info">
+                            <div class="prescription-detail">
+                                <i class="fas fa-user-md"></i>
+                                <span><strong>Prescribed by:</strong> Dr. Sarah Johnson</span>
+                            </div>
+                            <div class="prescription-detail">
+                                <i class="fas fa-calendar"></i>
+                                <span><strong>Date:</strong> Jan 10, 2026</span>
+                            </div>
+                            <div class="prescription-detail">
+                                <i class="fas fa-hourglass-end"></i>
+                                <span><strong>Valid until:</strong> Feb 10, 2026</span>
+                            </div>
+                        </div>
+                        <div class="prescription-medications">
+                            <h4><i class="fas fa-pills"></i> Medications:</h4>
+                            <div class="medication-item">
+                                <strong>Lisinopril 10mg</strong> - 1 tablet daily, morning
+                            </div>
+                            <div class="medication-item">
+                                <strong>Metformin 500mg</strong> - 2 tablets daily, with meals
+                            </div>
+                        </div>
+                        <div class="prescription-actions">
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Download</button>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-redo"></i> Refill</button>
+                        </div>
+                    </div>
+
+                    <div class="prescription-card">
+                        <div class="prescription-header">
+                            <h3 class="prescription-title">Dermatology Treatment</h3>
+                            <span class="prescription-status active">Active</span>
+                        </div>
+                        <div class="prescription-info">
+                            <div class="prescription-detail">
+                                <i class="fas fa-user-md"></i>
+                                <span><strong>Prescribed by:</strong> Dr. Emily Davis</span>
+                            </div>
+                            <div class="prescription-detail">
+                                <i class="fas fa-calendar"></i>
+                                <span><strong>Date:</strong> Jan 5, 2026</span>
+                            </div>
+                            <div class="prescription-detail">
+                                <i class="fas fa-hourglass-end"></i>
+                                <span><strong>Valid until:</strong> Mar 5, 2026</span>
+                            </div>
+                        </div>
+                        <div class="prescription-medications">
+                            <h4><i class="fas fa-pills"></i> Medications:</h4>
+                            <div class="medication-item">
+                                <strong>Tretinoin Cream 0.025%</strong> - Apply once daily at bedtime
+                            </div>
+                            <div class="medication-item">
+                                <strong>Clindamycin Gel 1%</strong> - Apply twice daily
+                            </div>
+                        </div>
+                        <div class="prescription-actions">
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Download</button>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-redo"></i> Refill</button>
+                        </div>
+                    </div>
+
+                    <div class="prescription-card">
+                        <div class="prescription-header">
+                            <h3 class="prescription-title">Pain Management</h3>
+                            <span class="prescription-status expired">Expired</span>
+                        </div>
+                        <div class="prescription-info">
+                            <div class="prescription-detail">
+                                <i class="fas fa-user-md"></i>
+                                <span><strong>Prescribed by:</strong> Dr. Jennifer Lee</span>
+                            </div>
+                            <div class="prescription-detail">
+                                <i class="fas fa-calendar"></i>
+                                <span><strong>Date:</strong> Dec 1, 2025</span>
+                            </div>
+                            <div class="prescription-detail">
+                                <i class="fas fa-hourglass-end"></i>
+                                <span><strong>Expired:</strong> Jan 1, 2026</span>
+                            </div>
+                        </div>
+                        <div class="prescription-medications">
+                            <h4><i class="fas fa-pills"></i> Medications:</h4>
+                            <div class="medication-item">
+                                <strong>Ibuprofen 400mg</strong> - 1 tablet every 6 hours as needed
+                            </div>
+                        </div>
+                        <div class="prescription-actions">
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-sync"></i> Renew</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="toast" id="success-toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message">Action completed!</span>
+        </div>
+    </div>
+
+    <script>
+        function setupProfileMenu() {
+            const profileButton = document.getElementById('profile-button');
+            const profileMenu = document.getElementById('profile-menu');
+            if (!profileButton || !profileMenu) return;
+
+            const toggleMenu = (show) => {
+                profileMenu.classList.toggle('show', show);
+                profileButton.setAttribute('aria-expanded', show);
+            };
+
+            let hideTimeout;
+            const openMenu = () => {
+                clearTimeout(hideTimeout);
+                toggleMenu(true);
+            };
+            const closeMenu = () => {
+                hideTimeout = setTimeout(() => toggleMenu(false), 120);
+            };
+
+            profileButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleMenu(!profileMenu.classList.contains('show'));
+            });
+            profileButton.addEventListener('mouseenter', openMenu);
+            profileMenu.addEventListener('mouseenter', openMenu);
+            profileButton.addEventListener('mouseleave', closeMenu);
+            profileMenu.addEventListener('mouseleave', closeMenu);
+            profileButton.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleMenu(!profileMenu.classList.contains('show'));
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!profileMenu.contains(e.target) && !profileButton.contains(e.target)) {
+                    toggleMenu(false);
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') toggleMenu(false);
+            });
+        }
+        setupProfileMenu();
+
+        const notificationBell = document.querySelector('.notification-bell');
+        if (notificationBell) {
+            notificationBell.addEventListener('click', function() {
+                const toast = document.getElementById('success-toast');
+                const msg = toast.querySelector('.toast-message');
+                msg.textContent = 'You have 2 new notifications';
+                toast.style.display = 'flex';
+                setTimeout(() => toast.style.display = 'none', 4000);
+            });
+        }
+    </script>
+</body>
+</html>

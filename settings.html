@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care_4_U - Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .settings-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(6, 182, 212, 0.15);
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #6b7280;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+        .tab-btn:hover {
+            background: rgba(6, 182, 212, 0.1);
+            color: #06b6d4;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .settings-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+        .settings-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .settings-card h3 i {
+            color: #06b6d4;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+        .switch-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .switch-group:last-child {
+            border-bottom: none;
+        }
+        .switch-label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .switch-label .title {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 15px;
+        }
+        .switch-label .description {
+            font-size: 13px;
+            color: #6b7280;
+        }
+        .switch {
+            position: relative;
+            width: 54px;
+            height: 28px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: 0.3s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-wave"></div>
+
+    <!-- Navigation -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo"><i class="fas fa-hospital"></i> Care_4_U</h1>
+            <p class="logo-subtitle">Hospitals</p>
+        </div>
+           
+        <div class="sidebar-actions">
+            <div class="notification-bell nav-bell">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count">2</span>
+            </div>
+            <div class="user-profile" id="profile-button" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h3>Harish</h3>
+                    <p class="patient-id">PAT-12345</p>
+                </div>
+            </div>
+            <div class="profile-menu" id="profile-menu" role="menu" aria-label="Profile options">
+                <!-- Profile Section -->
+                <div class="profile-menu-section">
+                    <div class="profile-menu-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-menu-info">
+                        <h4>Harish</h4>
+                        <p>PAT-12345</p>
+                    </div>
+                </div>
+                
+                <div class="profile-menu-divider"></div>
+                
+                <!-- Main Actions -->
+                <a href="profile.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-calendar-check"></i> Profile
+                </a>
+                
+                <a href="appointments.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-calendar-check"></i> Appointments
+                </a>
+                <a href="doctors.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-user-md"></i> Doctors
+                </a>
+                
+                <div class="profile-menu-divider"></div>
+                
+                <!-- Documents -->
+                <a href="prescription.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-prescription"></i> Prescriptions
+                </a>
+                <a href="medicalrecords.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-file-medical"></i> Medical Records
+                </a>
+                
+                <div class="profile-menu-divider"></div>
+                
+                <!-- Settings & Logout -->
+                <a href="settings.html" class="profile-menu-item" role="menuitem">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="login.html" class="profile-menu-item logout-item" onclick="logout(event)" role="menuitem">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <h2><span class="highlight">Settings</span></h2>
+                <p class="subtitle">Manage your account and preferences</p>
+            </div>
+        </header>
+
+        <section class="appointments-section">
+            <div class="settings-tabs">
+                <button class="tab-btn active" onclick="switchTab('profile')">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+                <button class="tab-btn" onclick="switchTab('notifications')">
+                    <i class="fas fa-bell"></i> Notifications
+                </button>
+                <button class="tab-btn" onclick="switchTab('security')">
+                    <i class="fas fa-lock"></i> Security
+                </button>
+                <button class="tab-btn" onclick="switchTab('privacy')">
+                    <i class="fas fa-shield-alt"></i> Privacy
+                </button>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profile-tab" class="tab-content active">
+                <div class="settings-card">
+                    <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" value="Harish" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="harish@care4u.com" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" value="+1 (555) 123-4567" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" value="1990-01-15">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bloodType">Blood Type</label>
+                            <select id="bloodType">
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" value="175" placeholder="Height in cm">
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        <button class="btn btn-outline" onclick="cancelChanges()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+                    <div class="form-group">
+                        <label for="address">Street Address</label>
+                        <input type="text" id="address" value="123 Main Street" placeholder="Enter your address">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" value="San Francisco" placeholder="City">
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" value="CA" placeholder="State">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" value="94102" placeholder="ZIP">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div id="notifications-tab" class="tab-content">
+                <div class="settings-card">
+                    <h3><i class="fas fa-bell"></i> Email Notifications</h3>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Appointment Reminders</span>
+                            <span class="description">Receive email reminders before appointments</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Prescription Updates</span>
+                            <span class="description">Get notified when prescriptions are ready</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Test Results</span>
+                            <span class="description">Email when lab results are available</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Newsletter</span>
+                            <span class="description">Receive health tips and updates</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-mobile-alt"></i> SMS Notifications</h3>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Appointment Confirmations</span>
+                            <span class="description">SMS confirmation for new appointments</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Cancellation Alerts</span>
+                            <span class="description">Get notified of appointment changes</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security-tab" class="tab-content">
+                <div class="settings-card">
+                    <h3><i class="fas fa-key"></i> Change Password</h3>
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password">
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="changePassword()">
+                            <i class="fas fa-lock"></i> Update Password
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-shield-alt"></i> Two-Factor Authentication</h3>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Enable 2FA</span>
+                            <span class="description">Add an extra layer of security to your account</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-history"></i> Login History</h3>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Track Login Activity</span>
+                            <span class="description">Keep a record of all login attempts</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Tab -->
+            <div id="privacy-tab" class="tab-content">
+                <div class="settings-card">
+                    <h3><i class="fas fa-user-secret"></i> Data Privacy</h3>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Share Data with Doctors</span>
+                            <span class="description">Allow doctors to access your medical history</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Research Participation</span>
+                            <span class="description">Use anonymized data for medical research</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="switch-group">
+                        <div class="switch-label">
+                            <span class="title">Third-Party Sharing</span>
+                            <span class="description">Share data with partner healthcare providers</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-download"></i> Download Your Data</h3>
+                    <p style="color: #6b7280; margin-bottom: 16px;">Request a copy of all your personal and medical data.</p>
+                    <button class="btn btn-outline" onclick="downloadData()">
+                        <i class="fas fa-file-download"></i> Request Data Download
+                    </button>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-trash-alt"></i> Delete Account</h3>
+                    <p style="color: #6b7280; margin-bottom: 16px;">Permanently delete your account and all associated data.</p>
+                    <button class="btn" style="background: #ef4444; color: white;" onclick="deleteAccount()">
+                        <i class="fas fa-exclamation-triangle"></i> Delete My Account
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="success-toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message">Settings saved!</span>
+        </div>
+    </div>
+
+    <script>
+        function setupProfileMenu() {
+            const profileButton = document.getElementById('profile-button');
+            const profileMenu = document.getElementById('profile-menu');
+            if (!profileButton || !profileMenu) return;
+
+            const toggleMenu = (show) => {
+                profileMenu.classList.toggle('show', show);
+                profileButton.setAttribute('aria-expanded', show);
+            };
+
+            let hideTimeout;
+            const openMenu = () => {
+                clearTimeout(hideTimeout);
+                toggleMenu(true);
+            };
+            const closeMenu = () => {
+                hideTimeout = setTimeout(() => toggleMenu(false), 120);
+            };
+
+            profileButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleMenu(!profileMenu.classList.contains('show'));
+            });
+            profileButton.addEventListener('mouseenter', openMenu);
+            profileMenu.addEventListener('mouseenter', openMenu);
+            profileButton.addEventListener('mouseleave', closeMenu);
+            profileMenu.addEventListener('mouseleave', closeMenu);
+            profileButton.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleMenu(!profileMenu.classList.contains('show'));
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!profileMenu.contains(e.target) && !profileButton.contains(e.target)) {
+                    toggleMenu(false);
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') toggleMenu(false);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('success-toast');
+            const msg = toast.querySelector('.toast-message');
+            msg.textContent = message;
+            toast.style.display = 'flex';
+            setTimeout(() => toast.style.display = 'none', 4000);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function saveProfile() {
+            showToast('Profile updated successfully!');
+        }
+
+        function cancelChanges() {
+            showToast('Changes cancelled');
+        }
+
+        function changePassword() {
+            showToast('Password updated successfully!');
+        }
+
+        function downloadData() {
+            showToast('Data download request submitted');
+        }
+
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                showToast('Account deletion request submitted');
+            }
+        }
+
+        setupProfileMenu();
+
+        const notificationBell = document.querySelector('.notification-bell');
+        if (notificationBell) {
+            notificationBell.addEventListener('click', function() {
+                showToast('You have 2 new notifications');
+            });
+        }
+    </script>
+</body>
+</html>

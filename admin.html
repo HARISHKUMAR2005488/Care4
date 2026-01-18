@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Global Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Poppins', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #6B21A8 0%, #3B82F6 100%);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover {
+            background: #f8f8f8;
+            color: #7C3AED;
+        }
+
+        .sidebar-menu a.active {
+            background: #7C3AED;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .welcome-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: #7C3AED;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .card-icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card-link {
+            color: #7C3AED;
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* Doctor List Section */
+        .section-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #7C3AED;
+        }
+
+        .search-btn {
+            background: #7C3AED;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #6D28D9;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table thead {
+            background: #f8f8f8;
+        }
+
+        .data-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8f8f8;
+        }
+
+        /* Hidden by default */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-hospital"></i>
+            <span>Global Hospital</span>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#" class="menu-link" data-section="doctor-list">Doctor List</a></li>
+                <li><a href="#" class="menu-link" data-section="patient-list">Patient List</a></li>
+                <li><a href="#" class="menu-link" data-section="appointments">Appointment Details</a></li>
+                <li><a href="#" class="menu-link" data-section="add-doctor">Add Doctor</a></li>
+                <li><a href="#" class="menu-link" data-section="messages">Messages</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="welcome-title">WELCOME ADMIN</h1>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card" onclick="showSection('doctor-list')">
+                        <div class="card-icon">
+                            <i class="fas fa-user-doctor"></i>
+                        </div>
+                        <div class="card-title">Doctor List</div>
+                        <a href="#" class="card-link">View Doctors</a>
+                    </div>
+
+                    <div class="dashboard-card" onclick="showSection('patient-list')">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-title">Patient List</div>
+                        <a href="#" class="card-link">View Patients</a>
+                    </div>
+
+                    <div class="dashboard-card" onclick="showSection('appointments')">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="card-title">Appointment Details</div>
+                        <a href="#" class="card-link">View Appointments</a>
+                    </div>
+
+                    <div class="dashboard-card" onclick="showSection('add-doctor')">
+                        <div class="card-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="card-title">Manage Doctors</div>
+                        <a href="#" class="card-link">Add Doctors</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor List Section -->
+            <div id="doctor-list" class="content-section hidden">
+                <div class="section-container">
+                    <div class="search-bar">
+                        <input type="text" id="doctor-search" placeholder="Enter Email ID">
+                        <button class="search-btn" onclick="searchDoctor()">Search</button>
+                    </div>
+
+                    <table class="data-table" id="doctor-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor Name</th>
+                                <th>Password</th>
+                                <th>Email</th>
+                                <th>Fees</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctor-tbody">
+                            <!-- Doctor data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Patient List Section -->
+            <div id="patient-list" class="content-section hidden">
+                <div class="section-container">
+                    <div class="search-bar">
+                        <input type="text" id="patient-search" placeholder="Enter Patient Email">
+                        <button class="search-btn" onclick="searchPatient()">Search</button>
+                    </div>
+
+                    <table class="data-table" id="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Gender</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-tbody">
+                            <!-- Patient data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="content-section hidden">
+                <div class="section-container">
+                    <h2 style="margin-bottom: 20px;">Appointment Details</h2>
+                    <table class="data-table" id="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Doctor Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-tbody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 30px;">No appointments found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Doctor Section -->
+            <div id="add-doctor" class="content-section hidden">
+                <div class="section-container">
+                    <h2 style="margin-bottom: 20px;">Add New Doctor</h2>
+                    <form id="add-doctor-form" style="max-width: 600px;">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Doctor Name</label>
+                            <input type="text" id="new-doctor-name" required style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Email</label>
+                            <input type="email" id="new-doctor-email" required style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                            <input type="password" id="new-doctor-password" required style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Specialization</label>
+                            <input type="text" id="new-doctor-specialization" required style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Fees</label>
+                            <input type="number" id="new-doctor-fees" required style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                        </div>
+                        <button type="submit" class="search-btn" style="width: 100%; margin-top: 10px;">Add Doctor</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div id="messages" class="content-section hidden">
+                <div class="section-container">
+                    <h2 style="margin-bottom: 20px;">Messages</h2>
+                    <div style="text-align: center; padding: 50px; color: #999;">
+                        <i class="fas fa-envelope" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>No messages yet</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sample doctor data
+        const sampleDoctors = [
+            { name: 'ashok', password: 'ashok123', email: 'ashok@gmail.com', fees: 500, specialization: 'Cardiology' },
+            { name: 'arun', password: 'arun123', email: 'arun@gmail.com', fees: 600, specialization: 'Neurology' },
+            { name: 'Dinesh', password: 'dinesh123', email: 'dinesh@gmail.com', fees: 700, specialization: 'Orthopedics' },
+            { name: 'Ganesh', password: 'ganesh123', email: 'ganesh@gmail.com', fees: 550, specialization: 'Pediatrics' },
+            { name: 'Kumar', password: 'kumar123', email: 'kumar@gmail.com', fees: 800, specialization: 'Dermatology' },
+            { name: 'Amit', password: 'amit123', email: 'amit@gmail.com', fees: 1000, specialization: 'Surgery' },
+            { name: 'Abbis', password: 'abbis123', email: 'abbis@gmail.com', fees: 1500, specialization: 'Oncology' },
+            { name: 'Manoj Kumar', password: 'manoj123', email: 'manoj@gmail.com', fees: 650, specialization: 'General' }
+        ];
+
+        let allDoctors = [];
+        let allPatients = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if admin is logged in
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser || loggedInUser.role !== 'admin') {
+                alert('Access denied. Admin login required.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load doctors from localStorage or use sample data
+            const storedDoctors = JSON.parse(localStorage.getItem('doctors')) || [];
+            allDoctors = storedDoctors.length > 0 ? storedDoctors : sampleDoctors;
+            localStorage.setItem('doctors', JSON.stringify(allDoctors));
+
+            // Load patients from users in localStorage
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            allPatients = users.filter(u => u.role === 'patient');
+
+            loadDoctors();
+            loadPatients();
+        });
+
+        // Menu navigation
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.dataset.section;
+                showSection(section);
+                
+                // Update active menu
+                document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Update active menu
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.section === sectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function loadDoctors(doctors = allDoctors) {
+            const tbody = document.getElementById('doctor-tbody');
+            tbody.innerHTML = '';
+
+            if (doctors.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px;">No doctors found</td></tr>';
+                return;
+            }
+
+            doctors.forEach(doctor => {
+                const row = `
+                    <tr>
+                        <td>${doctor.name}</td>
+                        <td>${doctor.password}</td>
+                        <td>${doctor.email}</td>
+                        <td>${doctor.fees}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function loadPatients(patients = allPatients) {
+            const tbody = document.getElementById('patient-tbody');
+            tbody.innerHTML = '';
+
+            if (patients.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px;">No patients found</td></tr>';
+                return;
+            }
+
+            patients.forEach(patient => {
+                const row = `
+                    <tr>
+                        <td>${patient.firstName} ${patient.lastName}</td>
+                        <td>${patient.email}</td>
+                        <td>${patient.phone || 'N/A'}</td>
+                        <td>${patient.gender || 'N/A'}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function searchDoctor() {
+            const searchValue = document.getElementById('doctor-search').value.toLowerCase().trim();
+            
+            if (!searchValue) {
+                loadDoctors();
+                return;
+            }
+
+            const filtered = allDoctors.filter(doctor => 
+                doctor.email.toLowerCase().includes(searchValue) ||
+                doctor.name.toLowerCase().includes(searchValue)
+            );
+
+            loadDoctors(filtered);
+        }
+
+        function searchPatient() {
+            const searchValue = document.getElementById('patient-search').value.toLowerCase().trim();
+            
+            if (!searchValue) {
+                loadPatients();
+                return;
+            }
+
+            const filtered = allPatients.filter(patient => 
+                patient.email.toLowerCase().includes(searchValue) ||
+                patient.firstName.toLowerCase().includes(searchValue) ||
+                patient.lastName.toLowerCase().includes(searchValue)
+            );
+
+            loadPatients(filtered);
+        }
+
+        // Add doctor form
+        document.getElementById('add-doctor-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newDoctor = {
+                name: document.getElementById('new-doctor-name').value,
+                email: document.getElementById('new-doctor-email').value,
+                password: document.getElementById('new-doctor-password').value,
+                specialization: document.getElementById('new-doctor-specialization').value,
+                fees: parseInt(document.getElementById('new-doctor-fees').value)
+            };
+
+            // Check if email already exists
+            if (allDoctors.some(d => d.email === newDoctor.email)) {
+                alert('A doctor with this email already exists!');
+                return;
+            }
+
+            allDoctors.push(newDoctor);
+            localStorage.setItem('doctors', JSON.stringify(allDoctors));
+
+            // Also add to users
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            users.push({
+                firstName: newDoctor.name,
+                lastName: '',
+                email: newDoctor.email,
+                password: newDoctor.password,
+                role: 'doctor',
+                specialization: newDoctor.specialization,
+                fees: newDoctor.fees
+            });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            alert('Doctor added successfully!');
+            this.reset();
+            loadDoctors();
+        });
+
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            window.location.href = 'login.html';
+        }
+
+        // Search on Enter key
+        document.getElementById('doctor-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchDoctor();
+        });
+
+        document.getElementById('patient-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchPatient();
+        });
+    </script>
+</body>
+</html>
